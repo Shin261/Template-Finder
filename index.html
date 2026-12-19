@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="依關鍵字、用途和風格搜尋簡報模板，下載可編輯的 PowerPoint。"
+    />
+    <title>Template Finder｜搜尋與下載簡報模板</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css" />
+    <!-- 以依賴順序載入傳統腳本，讓 file:// 和 HTTP 使用同一份原始碼。 -->
+    <script defer src="data.js"></script>
+    <script defer src="catalog.js"></script>
+    <script defer src="additional-layouts.js"></script>
+    <script defer src="layouts.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap nav">
+        <a class="brand" href="#home"
+          ><span class="brand-icon" aria-hidden="true">▤</span> Template
+          Finder<span class="dot">.</span></a
+        >
+        <nav aria-label="主導覽">
+          <a href="#browse" id="browse-link">探索模板</a>
+          <a href="#saved" id="saved-link"
+            >收藏 <span id="saved-count">0</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <p class="release-label">20 套可編輯的 PowerPoint 模板</p>
+      <section id="intro">
+        <div class="hero">
+          <div class="hero-copy">
+            <h1>找到適合你的<br /><em>簡報模板。</em></h1>
+            <p>從課堂報告到試教，依用途和風格找到適合的版型。</p>
+            <form
+              id="hero-search"
+              class="searchrow"
+              role="search"
+              aria-label="首頁搜尋"
+            >
+              <input
+                id="hero-query"
+                aria-label="關鍵字"
+                type="search"
+                placeholder="例如：教學、簡約、心理學"
+                maxlength="120"
+              /><button class="primary">搜尋</button>
+            </form>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="sheet layer"></div>
+            <div class="sheet face"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="categories">
+          <h2>依用途探索</h2>
+          <div id="shortcuts"></div>
+        </div>
+      </section>
+      <section id="library" aria-labelledby="library-title">
+        <div class="library-head">
+          <div>
+            <h2 id="library-title" tabindex="-1">推薦模板</h2>
+            <p id="library-note">依編輯推薦順序排列</p>
+          </div>
+          <a href="#browse" id="see-all">瀏覽全部</a>
+        </div>
+        <form id="filters" class="filters" role="search">
+          <label class="query"
+            >關鍵字
+            <span class="searchrow"
+              ><input
+                id="query"
+                type="search"
+                placeholder="例如：教學、簡約、心理學"
+                maxlength="120"
+              /><button class="primary" type="submit">搜尋</button></span
+            >
+          </label>
+          <label class="facet"
+            >用途<select id="category">
+              <option value="">所有用途</option>
+            </select></label
+          >
+          <label class="facet"
+            >風格<select id="style">
+              <option value="">所有風格</option>
+            </select></label
+          >
+          <label class="facet"
+            >排序<select id="order">
+              <option value="recommended">推薦順序</option>
+              <option value="name">依模板名稱</option>
+            </select></label
+          >
+        </form>
+        <div class="result-line">
+          <p id="result-count" role="status"></p>
+          <div id="chips" aria-label="搜尋條件"></div>
+        </div>
+        <div id="cards" class="grid"></div>
+        <div id="empty" class="empty" hidden>
+          <h3></h3>
+          <p></p>
+          <button type="button"></button>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <strong>Template Finder.</strong>
+      <a href="assets-and-credits.html">素材來源與授權</a>
+    </footer>
+    <p id="announcement" class="status" role="status"></p>
+    <dialog id="preview" aria-labelledby="preview-title">
+      <div class="dialog-head">
+        <button type="button" id="close-preview" autofocus>返回列表</button
+        ><span>模板預覽</span>
+      </div>
+      <div class="dialog-grid">
+        <div>
+          <div id="slide"></div>
+          <div id="slide-buttons" aria-label="切換預覽頁"></div>
+        </div>
+        <div class="details">
+          <h2 id="preview-title"></h2>
+          <p id="description"></p>
+          <dl id="metadata"></dl>
+          <div class="actions">
+            <a class="primary download-link" id="download-template" download>下載 PowerPoint 模板</a>
+            <button id="save-preview" type="button"></button>
+          </div>
+          <p class="download-note">.pptx · 下載後可修改文字、圖形與圖表元件。</p>
+        </div>
+      </div>
+    </dialog>
+    <template id="card">
+      <article class="card">
+        <button class="cover-button" type="button"></button>
+        <div class="card-body">
+          <div class="card-meta"></div>
+          <h3><button class="title-button" type="button"></button></h3>
+          <div class="card-bottom">
+            <span></span><button class="save-button" type="button"></button>
+          </div>
+        </div>
+      </article>
+    </template>
+  </body>
+</html>
